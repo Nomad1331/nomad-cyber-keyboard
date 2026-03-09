@@ -187,9 +187,17 @@ object KeyboardUiConfig {
     private fun dp(context: Context, value: Int): Int =
         (value * context.resources.displayMetrics.density).toInt()
 
-    private fun setField(target: Any, fieldName: String, value: Any?) {
-        val field = target.javaClass.getDeclaredField(fieldName)
-        field.isAccessible = true
-        field.set(target, value)
+    private fun setFieldIfExists(target: Any, fieldName: String, value: Any?): Boolean {
+        var current: Class<*>? = target.javaClass
+        while (current != null) {
+            runCatching {
+                val field = current.getDeclaredField(fieldName)
+                field.isAccessible = true
+                field.set(target, value)
+                return true
+            }
+            current = current.superclass
+        }
+        return false
     }
 }
