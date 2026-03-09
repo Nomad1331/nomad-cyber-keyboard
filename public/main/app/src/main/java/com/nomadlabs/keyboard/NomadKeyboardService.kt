@@ -53,6 +53,17 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
         keyboardView.setOnKeyboardActionListener(this)
         keyboardView.isPreviewEnabled = false
 
+        // Apply Orbitron font to KeyboardView
+        val orbitronTypeface = android.graphics.Typeface.createFromAsset(assets, "fonts/orbitron.ttf")
+        try {
+            val field = android.inputmethodservice.KeyboardView::class.java.getDeclaredField("mPaint")
+            field.isAccessible = true
+            val paint = field.get(keyboardView) as android.graphics.Paint
+            paint.typeface = orbitronTypeface
+        } catch (_: Exception) {
+            // Fallback: some Android versions may not have this field
+        }
+
         suggestion1.setOnClickListener { applySuggestion(0) }
         suggestion2.setOnClickListener { applySuggestion(1) }
         suggestion3.setOnClickListener { applySuggestion(2) }
