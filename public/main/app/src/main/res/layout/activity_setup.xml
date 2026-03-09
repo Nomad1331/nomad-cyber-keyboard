@@ -121,13 +121,20 @@
             android:textSize="12sp"
             android:layout_marginBottom="12dp" />
 
-        <LinearLayout
-            android:id="@+id/primary_color_row"
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:layout_marginBottom="24dp"
-            android:gravity="center_vertical" />
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/primary_color_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical" />
+
+        </HorizontalScrollView>
 
         <View
             android:layout_width="match_parent"
@@ -145,13 +152,20 @@
             android:textSize="12sp"
             android:layout_marginBottom="12dp" />
 
-        <LinearLayout
-            android:id="@+id/accent_color_row"
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:layout_marginBottom="24dp"
-            android:gravity="center_vertical" />
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/accent_color_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical" />
+
+        </HorizontalScrollView>
 
         <View
             android:layout_width="match_parent"

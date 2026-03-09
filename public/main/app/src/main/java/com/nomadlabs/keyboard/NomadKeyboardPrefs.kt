@@ -24,22 +24,30 @@ object NomadKeyboardPrefs {
     // Height presets
     val HEIGHT_OPTIONS = listOf(44, 48, 52, 56, 60)
 
-    // Primary color presets (cyan shades)
+    // Primary color presets
     val PRIMARY_COLORS = listOf(
         "#00E5FF" to "Cyan",
         "#00BCD4" to "Teal",
         "#18FFFF" to "Light Cyan",
-        "#00B8D4" to "Dark Cyan",
-        "#26C6DA" to "Aqua"
+        "#00FF9C" to "Green",
+        "#76FF03" to "Lime",
+        "#FFEA00" to "Yellow",
+        "#FF9100" to "Orange",
+        "#E040FB" to "Purple",
+        "#FFFFFF" to "White"
     )
 
-    // Accent color presets (red/warm shades)
+    // Accent color presets
     val ACCENT_COLORS = listOf(
         "#FF1744" to "Red",
-        "#FF5252" to "Light Red",
-        "#D50000" to "Dark Red",
+        "#FF4081" to "Pink",
+        "#E040FB" to "Purple",
         "#FF6D00" to "Orange",
-        "#FF4081" to "Pink"
+        "#FFEA00" to "Yellow",
+        "#00E5FF" to "Cyan",
+        "#00FF9C" to "Green",
+        "#76FF03" to "Lime",
+        "#FFFFFF" to "White"
     )
 
     private fun prefs(context: Context): SharedPreferences =
