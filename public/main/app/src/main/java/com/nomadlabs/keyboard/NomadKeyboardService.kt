@@ -30,6 +30,8 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
         const val KEY_ARROW_UP = -1002
         const val KEY_ARROW_DOWN = -1003
         const val KEY_ESC = -1004
+        const val KEY_ARROW_LEFT = -1005
+        const val KEY_ARROW_RIGHT = -1006
         const val KEY_SYM1 = -1101
         const val KEY_SYM2 = -1102
         const val KEY_ABC = -1103
@@ -66,6 +68,8 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
             KEY_TAB -> ic.commitText("\t", 1)
             KEY_ARROW_UP -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DPAD_UP)
             KEY_ARROW_DOWN -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DPAD_DOWN)
+            KEY_ARROW_LEFT -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DPAD_LEFT)
+            KEY_ARROW_RIGHT -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DPAD_RIGHT)
             KEY_ESC -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_ESCAPE)
             KEY_SYM1 -> keyboardView.keyboard = sym1Keyboard
             KEY_SYM2 -> keyboardView.keyboard = sym2Keyboard
@@ -155,7 +159,6 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
         if (text == "-") return
         val ic = currentInputConnection ?: return
         ic.finishComposingText()
-        // Replace current composing word with chosen suggestion
         ic.deleteSurroundingText(composingWord.length, 0)
         ic.commitText("$text ", 1)
         composingWord.clear()
@@ -163,7 +166,9 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
     }
 
     override fun onPress(primaryCode: Int) {
-        performHaptic()
+        if (NomadKeyboardPrefs.isHapticEnabled(this)) {
+            performHaptic()
+        }
     }
 
     override fun onRelease(primaryCode: Int) {}
@@ -174,6 +179,7 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
     override fun swipeUp() {}
 
     private fun performHaptic() {
+        val strength = NomadKeyboardPrefs.getHapticStrength(this).toLong()
         val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
         } else {
@@ -181,10 +187,10 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
             getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createOneShot(12, VibrationEffect.DEFAULT_AMPLITUDE))
+            vibrator.vibrate(VibrationEffect.createOneShot(strength, VibrationEffect.DEFAULT_AMPLITUDE))
         } else {
             @Suppress("DEPRECATION")
-            vibrator.vibrate(12)
+            vibrator.vibrate(strength)
         }
     }
 }

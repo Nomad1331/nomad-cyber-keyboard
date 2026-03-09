@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cyber_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:fontFamily="monospace"
+            android:text="NOMAD"
+            android:textColor="@color/cyber_glow"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="KEYBOARD"
+            android:textColor="@color/cyber_key_text"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/cyber_glow_soft"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Setup Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="// SETUP"
+            android:textColor="@color/cyber_glow_soft"
+            android:textSize="12sp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btn_enable"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/key_background"
+            android:fontFamily="monospace"
+            android:text="⚡ ENABLE KEYBOARD"
+            android:textColor="@color/cyber_glow"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btn_switch"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/key_background"
+            android:fontFamily="monospace"
+            android:text="⇌ SWITCH TO NOMAD"
+            android:textColor="@color/cyber_glow"
+            android:textSize="14sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/cyber_glow_soft"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Keyboard Height -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="// KEY HEIGHT"
+            android:textColor="@color/cyber_glow_soft"
+            android:textSize="12sp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tv_height_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="52dp"
+            android:textColor="@color/cyber_key_text"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <SeekBar
+            android:id="@+id/seekbar_height"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:max="4"
+            android:progress="2"
+            android:progressTint="@color/cyber_glow"
+            android:thumbTint="@color/cyber_glow" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/cyber_glow_soft"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Primary Color -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="// PRIMARY COLOR"
+            android:textColor="@color/cyber_glow_soft"
+            android:textSize="12sp"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:id="@+id/primary_color_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp"
+            android:gravity="center_vertical" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/cyber_glow_soft"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Accent Color -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="// ACCENT COLOR"
+            android:textColor="@color/cyber_glow_soft"
+            android:textSize="12sp"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:id="@+id/accent_color_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp"
+            android:gravity="center_vertical" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/cyber_glow_soft"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Haptic Feedback -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="// HAPTIC FEEDBACK"
+            android:textColor="@color/cyber_glow_soft"
+            android:textSize="12sp"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="monospace"
+                android:text="Vibration"
+                android:textColor="@color/cyber_key_text"
+                android:textSize="14sp" />
+
+            <Switch
+                android:id="@+id/switch_haptic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:thumbTint="@color/cyber_glow"
+                android:trackTint="@color/cyber_glow_soft" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_haptic_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="Strength: 12ms"
+            android:textColor="@color/cyber_hint_text"
+            android:textSize="12sp"
+            android:layout_marginBottom="4dp" />
+
+        <SeekBar
+            android:id="@+id/seekbar_haptic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            android:max="50"
+            android:progress="12"
+            android:progressTint="@color/cyber_glow"
+            android:thumbTint="@color/cyber_glow" />
+
+        <!-- Test Area -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="// TEST KEYBOARD"
+            android:textColor="@color/cyber_glow_soft"
+            android:textSize="12sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/test_input"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/key_background"
+            android:fontFamily="monospace"
+            android:hint="Tap here to test keyboard..."
+            android:textColor="@color/cyber_key_text"
+            android:textColorHint="@color/cyber_glow_soft"
+            android:textSize="14sp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:layout_marginBottom="48dp" />
+
+    </LinearLayout>
+</ScrollView>

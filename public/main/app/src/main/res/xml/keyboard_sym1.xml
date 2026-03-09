@@ -6,10 +6,12 @@
     android:verticalGap="4dp">
 
     <Row>
-        <Key android:codes="-1001" android:keyLabel="TAB" android:keyWidth="25%p" />
-        <Key android:codes="-1002" android:keyLabel="↑" android:keyWidth="25%p" />
-        <Key android:codes="-1003" android:keyLabel="↓" android:keyWidth="25%p" />
-        <Key android:codes="-1004" android:keyLabel="ESC" android:keyWidth="25%p" />
+        <Key android:codes="-1001" android:keyLabel="TAB" android:keyWidth="16.6%p" />
+        <Key android:codes="-1005" android:keyLabel="←" android:keyWidth="16.6%p" />
+        <Key android:codes="-1002" android:keyLabel="↑" android:keyWidth="16.6%p" />
+        <Key android:codes="-1003" android:keyLabel="↓" android:keyWidth="16.6%p" />
+        <Key android:codes="-1006" android:keyLabel="→" android:keyWidth="16.6%p" />
+        <Key android:codes="-1004" android:keyLabel="ESC" android:keyWidth="17%p" />
     </Row>
 
     <Row>
