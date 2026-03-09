@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-03-09 (Build Fix)
+
+### Fixed
+- Escaped `?123` key labels in keyboard XML layouts using `&#63;` XML entity to prevent AAPT resource linking errors (Android was interpreting `?` as an attribute reference)
+
 ## 2026-03-09
 
 ### Step 1 — Native project scaffold
