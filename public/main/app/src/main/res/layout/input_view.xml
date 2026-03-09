@@ -20,8 +20,8 @@
         android:keyBackground="@drawable/key_background"
         android:keyTextColor="@color/cyber_key_text"
         android:keyTextSize="20sp"
-        android:paddingStart="4dp"
-        android:paddingEnd="4dp"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
         android:shadowColor="@android:color/transparent"
         android:shadowRadius="0"
         android:verticalCorrection="0dp" />

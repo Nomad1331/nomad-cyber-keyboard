@@ -80,6 +80,8 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
         return layout
     }
 
+    override fun onEvaluateFullscreenMode(): Boolean = false
+
     override fun onKey(primaryCode: Int, keyCodes: IntArray?) {
         val ic = currentInputConnection ?: return
         when (primaryCode) {

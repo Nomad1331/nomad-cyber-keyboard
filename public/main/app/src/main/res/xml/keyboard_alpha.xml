@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
-    android:horizontalGap="4dp"
+    android:horizontalGap="0dp"
     android:keyHeight="52dp"
     android:keyWidth="10%p"
     android:verticalGap="4dp">
