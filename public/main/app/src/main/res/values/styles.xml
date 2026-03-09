@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.NomadKeyboard" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <style name="Theme.NomadKeyboard" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/cyber_bg</item>
     </style>
 
