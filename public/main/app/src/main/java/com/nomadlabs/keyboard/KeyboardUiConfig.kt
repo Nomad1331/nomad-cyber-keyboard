@@ -69,23 +69,22 @@ object KeyboardUiConfig {
             fitRowsToWidth(keyboard, screenWidthPx)
         }
 
-        keyboardView.layoutParams = keyboardView.layoutParams.apply {
-            height = if (isLandscape) {
-                finalKeyHeight * ROW_COUNT + (verticalGapPx * (ROW_COUNT - 1))
-            } else {
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            }
+        val keyboardHeightPx = if (isLandscape) {
+            finalKeyHeight * ROW_COUNT + (verticalGapPx * (ROW_COUNT - 1))
+        } else {
+            LinearLayout.LayoutParams.WRAP_CONTENT
         }
 
-        if (isLandscape) {
-            layout.layoutParams = layout.layoutParams.apply {
-                height = maxImeHeight
-            }
-        } else {
-            layout.layoutParams = layout.layoutParams.apply {
-                height = LinearLayout.LayoutParams.WRAP_CONTENT
-            }
-        }
+        val keyboardParams = keyboardView.layoutParams
+            ?: LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        keyboardParams.height = keyboardHeightPx
+        keyboardView.layoutParams = keyboardParams
+
+        // Do not force root layout height; IME container controls this and forcing it can
+        // produce fullscreen behavior or NPE when root LayoutParams are still null here.
 
         keyboardView.invalidateAllKeys()
     }
