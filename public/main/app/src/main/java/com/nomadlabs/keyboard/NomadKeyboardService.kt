@@ -30,6 +30,8 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
         const val KEY_ARROW_UP = -1002
         const val KEY_ARROW_DOWN = -1003
         const val KEY_ESC = -1004
+        const val KEY_HIDE = -1005
+        const val KEY_SETTINGS = -1006
         const val KEY_SYM1 = -1101
         const val KEY_SYM2 = -1102
         const val KEY_ABC = -1103
