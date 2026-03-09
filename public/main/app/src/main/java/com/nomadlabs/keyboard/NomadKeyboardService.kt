@@ -80,6 +80,12 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
             KEY_ARROW_UP -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DPAD_UP)
             KEY_ARROW_DOWN -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DPAD_DOWN)
             KEY_ESC -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_ESCAPE)
+            KEY_HIDE -> requestHideSelf(0)
+            KEY_SETTINGS -> {
+                val intent = android.content.Intent(this, SetupActivity::class.java)
+                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+            }
             KEY_SYM1 -> keyboardView.keyboard = sym1Keyboard
             KEY_SYM2 -> keyboardView.keyboard = sym2Keyboard
             KEY_ABC -> {
