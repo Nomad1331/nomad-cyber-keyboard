@@ -41,6 +41,15 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
     override fun onCreateInputView(): View {
         val layout = layoutInflater.inflate(R.layout.input_view, null) as LinearLayout
 
+        // Reduce bottom padding in landscape so content is visible
+        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val bottomPad = if (isLandscape) {
+            (8 * resources.displayMetrics.density).toInt()
+        } else {
+            (48 * resources.displayMetrics.density).toInt()
+        }
+        layout.setPadding(layout.paddingLeft, layout.paddingTop, layout.paddingRight, bottomPad)
+
         keyboardView = layout.findViewById(R.id.keyboard_view)
         suggestion1 = layout.findViewById(R.id.suggestion_1)
         suggestion2 = layout.findViewById(R.id.suggestion_2)
