@@ -36,14 +36,11 @@ android {
 
     buildFeatures {
         buildConfig = true
+        viewBinding = true
     }
 }
 
-    buildFeatures {
-        viewBinding = true
-    }
-
-    dependencies {
-        implementation("androidx.appcompat:appcompat:1.6.1")
+dependencies {
+    implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.core:core-ktx:1.13.1")
 }
