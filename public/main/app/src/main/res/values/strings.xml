@@ -11,4 +11,6 @@
     <string name="key_label_shift">⇪</string>
     <string name="key_label_tab">TAB</string>
     <string name="key_label_esc">ESC</string>
+    <string name="key_label_hide">⌄</string>
+    <string name="key_label_settings">⚙</string>
 </resources>
