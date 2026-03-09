@@ -1,6 +1,7 @@
 package com.nomadlabs.keyboard
 
 import android.content.Context
+import android.content.res.Configuration
 import android.inputmethodservice.InputMethodService
 import android.inputmethodservice.Keyboard
 import android.inputmethodservice.KeyboardView
@@ -8,13 +9,14 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import android.content.res.Configuration
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
 import android.widget.TextView
 
 class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardActionListener {
 
+    private lateinit var inputLayout: LinearLayout
     private lateinit var keyboardView: KeyboardView
     private lateinit var alphaKeyboard: Keyboard
     private lateinit var sym1Keyboard: Keyboard
@@ -39,33 +41,18 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
     }
 
     override fun onCreateInputView(): View {
-        val layout = layoutInflater.inflate(R.layout.input_view, null) as LinearLayout
+        inputLayout = layoutInflater.inflate(R.layout.input_view, null) as LinearLayout
 
-        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        val bottomPad = if (isLandscape) {
-            (4 * resources.displayMetrics.density).toInt()
-        } else {
-            (48 * resources.displayMetrics.density).toInt()
-        }
-        layout.setPadding(layout.paddingLeft, layout.paddingTop, layout.paddingRight, bottomPad)
-
-        keyboardView = layout.findViewById(R.id.keyboard_view)
-        suggestion1 = layout.findViewById(R.id.suggestion_1)
-        suggestion2 = layout.findViewById(R.id.suggestion_2)
-        suggestion3 = layout.findViewById(R.id.suggestion_3)
+        keyboardView = inputLayout.findViewById(R.id.keyboard_view)
+        suggestion1 = inputLayout.findViewById(R.id.suggestion_1)
+        suggestion2 = inputLayout.findViewById(R.id.suggestion_2)
+        suggestion3 = inputLayout.findViewById(R.id.suggestion_3)
 
         alphaKeyboard = Keyboard(this, R.xml.keyboard_alpha)
         sym1Keyboard = Keyboard(this, R.xml.keyboard_sym1)
         sym2Keyboard = Keyboard(this, R.xml.keyboard_sym2)
 
-        KeyboardUiConfig.apply(
-            context = this,
-            layout = layout,
-            keyboardView = keyboardView,
-            keyboards = listOf(alphaKeyboard, sym1Keyboard, sym2Keyboard),
-            suggestionViews = listOf(suggestion1, suggestion2, suggestion3),
-            isLandscape = isLandscape
-        )
+        applyUiConfig()
 
         keyboardView.keyboard = alphaKeyboard
         keyboardView.setOnKeyboardActionListener(this)
@@ -77,7 +64,15 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
 
         suggestionEngine.init(this)
 
-        return layout
+        return inputLayout
+    }
+
+    override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
+        super.onStartInputView(info, restarting)
+        if (::keyboardView.isInitialized) {
+            applyUiConfig()
+            keyboardView.invalidateAllKeys()
+        }
     }
 
     override fun onEvaluateFullscreenMode(): Boolean = false
@@ -110,7 +105,7 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
                     ic.deleteSurroundingText(1, 0)
                 }
             }
-            10 -> { // Enter
+            10 -> {
                 finishComposing()
                 ic.sendKeyEvent(
                     android.view.KeyEvent(
@@ -125,7 +120,7 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
                     )
                 )
             }
-            32 -> { // Space
+            32 -> {
                 finishComposing()
                 ic.commitText(" ", 1)
             }
@@ -141,6 +136,21 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
                 updateSuggestions()
             }
         }
+    }
+
+    private fun applyUiConfig() {
+        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val bottomPad = if (isLandscape) dp(4) else dp(20)
+        inputLayout.setPadding(inputLayout.paddingLeft, inputLayout.paddingTop, inputLayout.paddingRight, bottomPad)
+
+        KeyboardUiConfig.apply(
+            context = this,
+            layout = inputLayout,
+            keyboardView = keyboardView,
+            keyboards = listOf(alphaKeyboard, sym1Keyboard, sym2Keyboard),
+            suggestionViews = listOf(suggestion1, suggestion2, suggestion3),
+            isLandscape = isLandscape
+        )
     }
 
     private fun finishComposing() {
@@ -213,8 +223,10 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
                 @Suppress("DEPRECATION")
                 vibrator.vibrate(strength)
             }
-        } catch (e: SecurityException) {
+        } catch (_: SecurityException) {
             // Permission not granted, silently ignore
         }
     }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }

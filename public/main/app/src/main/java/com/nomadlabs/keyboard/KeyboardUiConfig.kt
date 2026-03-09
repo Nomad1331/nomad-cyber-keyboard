@@ -1,13 +1,15 @@
 package com.nomadlabs.keyboard
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
-import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
 import android.inputmethodservice.Keyboard
 import android.inputmethodservice.KeyboardView
 import android.widget.LinearLayout
 import android.widget.TextView
+import kotlin.math.max
 
 object KeyboardUiConfig {
     private const val ROW_COUNT = 6
@@ -32,38 +34,82 @@ object KeyboardUiConfig {
         keyboards: List<Keyboard>,
         isLandscape: Boolean
     ) {
+        val density = context.resources.displayMetrics.density
+        val screenHeightPx = (context.resources.configuration.screenHeightDp * density).toInt()
+        val screenWidthPx = (context.resources.configuration.screenWidthDp * density).toInt()
+
         val preferredKeyHeightPx = dp(context, NomadKeyboardPrefs.getKeyHeight(context))
         val maxImeHeight = if (isLandscape) {
-            (context.resources.displayMetrics.heightPixels * 0.45f).toInt()
+            (screenHeightPx * 0.45f).toInt()
+        } else {
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        }
+
+        val verticalGapPx = dp(context, BASE_VERTICAL_GAP_DP)
+        val suggestionHeightPx = dp(context, 44)
+        val outsidePaddingPx = layout.paddingTop + layout.paddingBottom + dp(context, 8)
+        val maxKeyboardArea = if (isLandscape) {
+            (maxImeHeight - suggestionHeightPx - outsidePaddingPx).coerceAtLeast(dp(context, 150))
         } else {
             Int.MAX_VALUE
         }
 
-        val verticalGapPx = dp(context, BASE_VERTICAL_GAP_DP)
-        val reservedOutsideKeys = dp(context, 56) + layout.paddingTop + layout.paddingBottom
-        val maxKeyboardArea = (maxImeHeight - reservedOutsideKeys).coerceAtLeast(dp(context, 180))
-
         val maxAllowedKeyHeight = if (isLandscape) {
-            ((maxKeyboardArea - (verticalGapPx * (ROW_COUNT - 1))) / ROW_COUNT).coerceAtLeast(dp(context, 26))
+            ((maxKeyboardArea - (verticalGapPx * (ROW_COUNT - 1))) / ROW_COUNT).coerceAtLeast(dp(context, 24))
         } else {
             preferredKeyHeightPx
         }
 
         val finalKeyHeight = minOf(preferredKeyHeightPx, maxAllowedKeyHeight)
+
         keyboards.forEach { keyboard ->
             keyboard.keys.forEach { key ->
                 key.height = finalKeyHeight
             }
+            fitRowsToWidth(keyboard, screenWidthPx)
+        }
+
+        keyboardView.layoutParams = keyboardView.layoutParams.apply {
+            height = if (isLandscape) {
+                finalKeyHeight * ROW_COUNT + (verticalGapPx * (ROW_COUNT - 1))
+            } else {
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            }
         }
 
         if (isLandscape) {
-            val keyboardHeight = finalKeyHeight * ROW_COUNT + (verticalGapPx * (ROW_COUNT - 1))
-            keyboardView.layoutParams = keyboardView.layoutParams.apply {
-                height = keyboardHeight
+            layout.layoutParams = layout.layoutParams.apply {
+                height = maxImeHeight
+            }
+        } else {
+            layout.layoutParams = layout.layoutParams.apply {
+                height = LinearLayout.LayoutParams.WRAP_CONTENT
             }
         }
 
         keyboardView.invalidateAllKeys()
+    }
+
+    private fun fitRowsToWidth(keyboard: Keyboard, availableWidthPx: Int) {
+        val rows = keyboard.keys.groupBy { it.y }
+        rows.values.forEach { rowKeys ->
+            val totalRowWidth = rowKeys.sumOf { it.width + max(0, it.gap) }
+            if (totalRowWidth <= availableWidthPx || totalRowWidth == 0) return@forEach
+
+            val scale = availableWidthPx.toFloat() / totalRowWidth.toFloat()
+            rowKeys.forEach { key ->
+                key.width = max(1, (key.width * scale).toInt())
+            }
+
+            val adjustedTotal = rowKeys.sumOf { it.width + max(0, it.gap) }
+            val overflow = adjustedTotal - availableWidthPx
+            if (overflow > 0) {
+                val widest = rowKeys.maxByOrNull { it.width }
+                if (widest != null) {
+                    widest.width = max(1, widest.width - overflow)
+                }
+            }
+        }
     }
 
     private fun applyColors(
@@ -74,6 +120,8 @@ object KeyboardUiConfig {
     ) {
         val primary = parseColorOrDefault(NomadKeyboardPrefs.getPrimaryColor(context), "#95FBFF")
         val accent = parseColorOrDefault(NomadKeyboardPrefs.getAccentColor(context), "#00E5FF")
+        val keyFill = if (isLight(primary)) Color.parseColor("#111A24") else Color.parseColor("#0D1822")
+        val keyFillPressed = blend(accent, Color.BLACK, 0.35f)
 
         (layout.background?.mutate() as? GradientDrawable)?.setStroke(dp(context, 1), accent)
         (layout.findViewById<LinearLayout>(R.id.suggestion_strip)?.background?.mutate() as? GradientDrawable)
@@ -85,18 +133,53 @@ object KeyboardUiConfig {
         }
 
         try {
-            val keyBackground = context.getDrawable(R.drawable.key_background)?.mutate()
-            if (keyBackground is GradientDrawable) {
-                keyBackground.setStroke(dp(context, 1), accent)
-            }
+            val keyBackground = createKeyBackground(accent, keyFill, keyFillPressed, dp(context, 6))
             setField(keyboardView, "mKeyBackground", keyBackground)
             setField(keyboardView, "mKeyTextColor", primary)
-            val paint = getField<Paint>(keyboardView, "mPaint")
-            paint?.color = primary
             keyboardView.invalidateAllKeys()
         } catch (_: Throwable) {
             // Reflection can fail on some OEM builds; keep keyboard functional.
         }
+    }
+
+    private fun createKeyBackground(
+        accent: Int,
+        fillNormal: Int,
+        fillPressed: Int,
+        cornerRadiusPx: Int
+    ): StateListDrawable {
+        val normal = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = cornerRadiusPx.toFloat()
+            setColor(fillNormal)
+            setStroke(1, accent)
+        }
+        val pressed = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = cornerRadiusPx.toFloat()
+            setColor(fillPressed)
+            setStroke(2, accent)
+        }
+        return StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), pressed)
+            addState(intArrayOf(), normal)
+        }
+    }
+
+    private fun isLight(color: Int): Boolean {
+        val r = Color.red(color)
+        val g = Color.green(color)
+        val b = Color.blue(color)
+        val luminance = (0.299 * r) + (0.587 * g) + (0.114 * b)
+        return luminance > 180
+    }
+
+    private fun blend(fg: Int, bg: Int, fgWeight: Float): Int {
+        val w = fgWeight.coerceIn(0f, 1f)
+        val r = (Color.red(fg) * w + Color.red(bg) * (1f - w)).toInt()
+        val g = (Color.green(fg) * w + Color.green(bg) * (1f - w)).toInt()
+        val b = (Color.blue(fg) * w + Color.blue(bg) * (1f - w)).toInt()
+        return Color.rgb(r, g, b)
     }
 
     private fun parseColorOrDefault(value: String, fallback: String): Int =
@@ -109,12 +192,5 @@ object KeyboardUiConfig {
         val field = target.javaClass.getDeclaredField(fieldName)
         field.isAccessible = true
         field.set(target, value)
-    }
-
-    @Suppress("UNCHECKED_CAST")
-    private fun <T> getField(target: Any, fieldName: String): T? {
-        val field = target.javaClass.getDeclaredField(fieldName)
-        field.isAccessible = true
-        return field.get(target) as? T
     }
 }
