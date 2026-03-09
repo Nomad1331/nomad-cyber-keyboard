@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Nomad Keyboard</string>
+    <string name="ime_name">Nomad Keyboard by Nomad Labs</string>
+    <string name="subtype_english">English (US)</string>
+</resources>

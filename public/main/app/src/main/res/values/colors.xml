@@ -1,0 +1,11 @@
+<resources>
+    <color name="cyber_bg">#070B10</color>
+    <color name="cyber_panel">#0B121A</color>
+    <color name="cyber_glow">#00E5FF</color>
+    <color name="cyber_glow_soft">#006B73</color>
+    <color name="cyber_green">#00FF9C</color>
+    <color name="cyber_key_text">#95FBFF</color>
+    <color name="cyber_hint_text">#67D1C9</color>
+    <color name="cyber_special_bg">#2A0E1D</color>
+    <color name="cyber_special_stroke">#A0164E</color>
+</resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:horizontalGap="4dp"
+    android:keyHeight="52dp"
+    android:keyWidth="10%p"
+    android:verticalGap="4dp">
+
+    <Row>
+        <Key android:codes="-1001" android:keyLabel="TAB" android:keyWidth="25%p" />
+        <Key android:codes="-1002" android:keyLabel="↑" android:keyWidth="25%p" />
+        <Key android:codes="-1003" android:keyLabel="↓" android:keyWidth="25%p" />
+        <Key android:codes="-1004" android:keyLabel="ESC" android:keyWidth="25%p" />
+    </Row>
+
+    <Row>
+        <Key android:codes="49" android:keyLabel="1" />
+        <Key android:codes="50" android:keyLabel="2" />
+        <Key android:codes="51" android:keyLabel="3" />
+        <Key android:codes="52" android:keyLabel="4" />
+        <Key android:codes="53" android:keyLabel="5" />
+        <Key android:codes="54" android:keyLabel="6" />
+        <Key android:codes="55" android:keyLabel="7" />
+        <Key android:codes="56" android:keyLabel="8" />
+        <Key android:codes="57" android:keyLabel="9" />
+        <Key android:codes="48" android:keyLabel="0" />
+    </Row>
+
+    <Row>
+        <Key android:codes="126" android:keyLabel="~" />
+        <Key android:codes="96" android:keyLabel="`" />
+        <Key android:codes="124" android:keyLabel="|" />
+        <Key android:codes="8226" android:keyLabel="•" />
+        <Key android:codes="8730" android:keyLabel="√" />
+        <Key android:codes="960" android:keyLabel="π" />
+        <Key android:codes="247" android:keyLabel="÷" />
+        <Key android:codes="215" android:keyLabel="×" />
+        <Key android:codes="167" android:keyLabel="§" />
+        <Key android:codes="8710" android:keyLabel="∆" />
+    </Row>
+
+    <Row>
+        <Key android:codes="8364" android:keyLabel="€" android:keyWidth="11%p" />
+        <Key android:codes="165" android:keyLabel="¥" android:keyWidth="11%p" />
+        <Key android:codes="36" android:keyLabel="$" android:keyWidth="11%p" />
+        <Key android:codes="162" android:keyLabel="¢" android:keyWidth="11%p" />
+        <Key android:codes="94" android:keyLabel="^" android:keyWidth="11%p" />
+        <Key android:codes="176" android:keyLabel="°" android:keyWidth="11%p" />
+        <Key android:codes="61" android:keyLabel="=" android:keyWidth="11%p" />
+        <Key android:codes="123" android:keyLabel="{" android:keyWidth="11%p" />
+        <Key android:codes="125" android:keyLabel="}" android:keyWidth="12%p" />
+    </Row>
+
+    <Row>
+        <Key android:codes="-1101" android:keyLabel="?123" android:keyWidth="14%p" />
+        <Key android:codes="37" android:keyLabel="%" android:keyWidth="9%p" />
+        <Key android:codes="169" android:keyLabel="©" android:keyWidth="9%p" />
+        <Key android:codes="174" android:keyLabel="®" android:keyWidth="9%p" />
+        <Key android:codes="8482" android:keyLabel="™" android:keyWidth="9%p" />
+        <Key android:codes="10003" android:keyLabel="✓" android:keyWidth="9%p" />
+        <Key android:codes="91" android:keyLabel="[" android:keyWidth="9%p" />
+        <Key android:codes="93" android:keyLabel="]" android:keyWidth="9%p" />
+        <Key android:codes="92" android:keyLabel="\\" android:keyWidth="9%p" />
+        <Key
+            android:codes="-5"
+            android:isRepeatable="true"
+            android:keyLabel="⌫"
+            android:keyWidth="14%p" />
+    </Row>
+
+    <Row>
+        <Key android:codes="-1103" android:keyLabel="ABC" android:keyWidth="14%p" />
+        <Key android:codes="32" android:keyLabel="SPACE" android:keyWidth="56%p" />
+        <Key android:codes="46" android:keyLabel="." android:keyWidth="10%p" />
+        <Key android:codes="10" android:keyLabel="EXEC ⏎" android:keyWidth="20%p" />
+    </Row>
+</Keyboard>
