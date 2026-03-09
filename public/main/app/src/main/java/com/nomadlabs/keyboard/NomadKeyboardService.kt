@@ -30,8 +30,6 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
         const val KEY_ARROW_UP = -1002
         const val KEY_ARROW_DOWN = -1003
         const val KEY_ESC = -1004
-        const val KEY_HIDE = -1005
-        const val KEY_SETTINGS = -1006
         const val KEY_SYM1 = -1101
         const val KEY_SYM2 = -1102
         const val KEY_ABC = -1103
@@ -53,17 +51,6 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
         keyboardView.setOnKeyboardActionListener(this)
         keyboardView.isPreviewEnabled = false
 
-        // Apply Orbitron font to KeyboardView
-        val orbitronTypeface = android.graphics.Typeface.createFromAsset(assets, "fonts/orbitron.ttf")
-        try {
-            val field = android.inputmethodservice.KeyboardView::class.java.getDeclaredField("mPaint")
-            field.isAccessible = true
-            val paint = field.get(keyboardView) as android.graphics.Paint
-            paint.typeface = orbitronTypeface
-        } catch (_: Exception) {
-            // Fallback: some Android versions may not have this field
-        }
-
         suggestion1.setOnClickListener { applySuggestion(0) }
         suggestion2.setOnClickListener { applySuggestion(1) }
         suggestion3.setOnClickListener { applySuggestion(2) }
@@ -80,12 +67,6 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
             KEY_ARROW_UP -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DPAD_UP)
             KEY_ARROW_DOWN -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DPAD_DOWN)
             KEY_ESC -> sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_ESCAPE)
-            KEY_HIDE -> requestHideSelf(0)
-            KEY_SETTINGS -> {
-                val intent = android.content.Intent(this, SetupActivity::class.java)
-                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
-            }
             KEY_SYM1 -> keyboardView.keyboard = sym1Keyboard
             KEY_SYM2 -> keyboardView.keyboard = sym2Keyboard
             KEY_ABC -> {
@@ -193,21 +174,17 @@ class NomadKeyboardService : InputMethodService(), KeyboardView.OnKeyboardAction
     override fun swipeUp() {}
 
     private fun performHaptic() {
-        try {
-            val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
-            } else {
-                @Suppress("DEPRECATION")
-                getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                vibrator.vibrate(VibrationEffect.createOneShot(12, VibrationEffect.DEFAULT_AMPLITUDE))
-            } else {
-                @Suppress("DEPRECATION")
-                vibrator.vibrate(12)
-            }
-        } catch (_: SecurityException) {
-            // Permission not granted, skip haptics silently
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator.vibrate(VibrationEffect.createOneShot(12, VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+            @Suppress("DEPRECATION")
+            vibrator.vibrate(12)
         }
     }
 }

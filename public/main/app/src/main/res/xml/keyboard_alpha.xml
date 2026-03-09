@@ -68,9 +68,8 @@
 
     <Row>
         <Key android:codes="-1101" android:keyLabel="@string/key_label_sym1" android:keyWidth="14%p" />
-        <Key android:codes="-1005" android:keyLabel="⌄" android:keyWidth="10%p" />
-        <Key android:codes="32" android:keyLabel="SPACE" android:keyWidth="42%p" />
-        <Key android:codes="-1006" android:keyLabel="⚙" android:keyWidth="10%p" />
-        <Key android:codes="10" android:keyLabel="EXEC ⏎" android:keyWidth="24%p" />
+        <Key android:codes="32" android:keyLabel="SPACE" android:keyWidth="56%p" />
+        <Key android:codes="46" android:keyLabel="." android:keyWidth="10%p" />
+        <Key android:codes="10" android:keyLabel="EXEC ⏎" android:keyWidth="20%p" />
     </Row>
 </Keyboard>
