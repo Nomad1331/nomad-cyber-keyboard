@@ -131,14 +131,14 @@ object KeyboardUiConfig {
             (textView.background?.mutate() as? GradientDrawable)?.setStroke(dp(context, 1), accent)
         }
 
-        try {
-            val keyBackground = createKeyBackground(accent, keyFill, keyFillPressed, dp(context, 6))
-            setField(keyboardView, "mKeyBackground", keyBackground)
-            setField(keyboardView, "mKeyTextColor", primary)
-            keyboardView.invalidateAllKeys()
-        } catch (_: Throwable) {
-            // Reflection can fail on some OEM builds; keep keyboard functional.
+        val keyBackground = createKeyBackground(accent, keyFill, keyFillPressed, dp(context, 6))
+        val bgApplied = setFieldIfExists(keyboardView, "mKeyBackground", keyBackground)
+        val textApplied = setFieldIfExists(keyboardView, "mKeyTextColor", primary)
+        if (!bgApplied || !textApplied) {
+            // Fallback visual hint when OEM KeyboardView internals differ.
+            keyboardView.setBackgroundColor(blend(accent, Color.BLACK, 0.12f))
         }
+        keyboardView.invalidateAllKeys()
     }
 
     private fun createKeyBackground(
