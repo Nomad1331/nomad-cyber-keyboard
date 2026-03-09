@@ -69,23 +69,22 @@ object KeyboardUiConfig {
             fitRowsToWidth(keyboard, screenWidthPx)
         }
 
-        keyboardView.layoutParams = keyboardView.layoutParams.apply {
-            height = if (isLandscape) {
-                finalKeyHeight * ROW_COUNT + (verticalGapPx * (ROW_COUNT - 1))
-            } else {
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            }
+        val keyboardHeightPx = if (isLandscape) {
+            finalKeyHeight * ROW_COUNT + (verticalGapPx * (ROW_COUNT - 1))
+        } else {
+            LinearLayout.LayoutParams.WRAP_CONTENT
         }
 
-        if (isLandscape) {
-            layout.layoutParams = layout.layoutParams.apply {
-                height = maxImeHeight
-            }
-        } else {
-            layout.layoutParams = layout.layoutParams.apply {
-                height = LinearLayout.LayoutParams.WRAP_CONTENT
-            }
-        }
+        val keyboardParams = keyboardView.layoutParams
+            ?: LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        keyboardParams.height = keyboardHeightPx
+        keyboardView.layoutParams = keyboardParams
+
+        // Do not force root layout height; IME container controls this and forcing it can
+        // produce fullscreen behavior or NPE when root LayoutParams are still null here.
 
         keyboardView.invalidateAllKeys()
     }
@@ -132,14 +131,14 @@ object KeyboardUiConfig {
             (textView.background?.mutate() as? GradientDrawable)?.setStroke(dp(context, 1), accent)
         }
 
-        try {
-            val keyBackground = createKeyBackground(accent, keyFill, keyFillPressed, dp(context, 6))
-            setField(keyboardView, "mKeyBackground", keyBackground)
-            setField(keyboardView, "mKeyTextColor", primary)
-            keyboardView.invalidateAllKeys()
-        } catch (_: Throwable) {
-            // Reflection can fail on some OEM builds; keep keyboard functional.
+        val keyBackground = createKeyBackground(accent, keyFill, keyFillPressed, dp(context, 6))
+        val bgApplied = setFieldIfExists(keyboardView, "mKeyBackground", keyBackground)
+        val textApplied = setFieldIfExists(keyboardView, "mKeyTextColor", primary)
+        if (!bgApplied || !textApplied) {
+            // Fallback visual hint when OEM KeyboardView internals differ.
+            keyboardView.setBackgroundColor(blend(accent, Color.BLACK, 0.12f))
         }
+        keyboardView.invalidateAllKeys()
     }
 
     private fun createKeyBackground(
@@ -188,9 +187,17 @@ object KeyboardUiConfig {
     private fun dp(context: Context, value: Int): Int =
         (value * context.resources.displayMetrics.density).toInt()
 
-    private fun setField(target: Any, fieldName: String, value: Any?) {
-        val field = target.javaClass.getDeclaredField(fieldName)
-        field.isAccessible = true
-        field.set(target, value)
+    private fun setFieldIfExists(target: Any, fieldName: String, value: Any?): Boolean {
+        var current: Class<*>? = target.javaClass
+        while (current != null) {
+            runCatching {
+                val field = current.getDeclaredField(fieldName)
+                field.isAccessible = true
+                field.set(target, value)
+                return true
+            }
+            current = current.superclass
+        }
+        return false
     }
 }
