@@ -67,7 +67,7 @@
     </Row>
 
     <Row>
-        <Key android:codes="-1101" android:keyLabel="?123" android:keyWidth="14%p" />
+        <Key android:codes="-1101" android:keyLabel="&#63;123" android:keyWidth="14%p" />
         <Key android:codes="32" android:keyLabel="SPACE" android:keyWidth="56%p" />
         <Key android:codes="46" android:keyLabel="." android:keyWidth="10%p" />
         <Key android:codes="10" android:keyLabel="EXEC ⏎" android:keyWidth="20%p" />
